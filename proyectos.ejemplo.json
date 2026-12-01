@@ -1,0 +1,289 @@
+{
+  "principales": [
+    {
+      "id": "tienda",
+      "nombre": "Tienda de segunda mano",
+      "sigla": "T",
+      "color": "#1a7043",
+      "estado": "En marcha",
+      "orden": 1,
+      "que": "Tienda online de material de montaña de segunda mano: los usuarios publican, la tienda revisa el estado y cobra una comisión por venta.",
+      "siguiente": "Subir el porcentaje de productos con código de barras del 48 % al 60 %",
+      "enlaces": [
+        {
+          "t": "Web",
+          "u": "https://app.example.com"
+        },
+        {
+          "t": "API",
+          "u": "https://api.example.com/docs"
+        }
+      ],
+      "fases": [
+        {
+          "t": "Catálogo",
+          "tareas": [
+            {
+              "t": "Importar el catálogo de los 6 proveedores",
+              "h": true
+            },
+            {
+              "t": "Normalizar tallas y marcas",
+              "h": true
+            },
+            {
+              "t": "Completar códigos de barras hasta el 60 %",
+              "h": false
+            },
+            {
+              "t": "Fotos con fondo neutro en todas las fichas",
+              "h": false
+            }
+          ]
+        },
+        {
+          "t": "Venta",
+          "tareas": [
+            {
+              "t": "Pasarela de pago en modo pruebas",
+              "h": true
+            },
+            {
+              "t": "Cálculo de comisión, envío e IVA",
+              "h": true
+            },
+            {
+              "t": "Correo de confirmación con seguimiento",
+              "h": false
+            },
+            {
+              "t": "Devoluciones en 14 días",
+              "h": false
+            }
+          ]
+        },
+        {
+          "t": "Lanzamiento",
+          "tareas": [
+            {
+              "t": "Página de preguntas frecuentes",
+              "h": false
+            },
+            {
+              "t": "Campaña en foros de montaña",
+              "h": false
+            },
+            {
+              "t": "Primeros 50 productos publicados por usuarios",
+              "h": false
+            }
+          ]
+        }
+      ],
+      "ok": "Cien ventas al mes con menos de un 5 % de devoluciones",
+      "finanzas": {
+        "movs": [
+          {
+            "tipo": "ingreso",
+            "concepto": "Comisiones de octubre",
+            "importe": 420,
+            "periodo": "mensual",
+            "estado": "cobrado"
+          },
+          {
+            "tipo": "ingreso",
+            "concepto": "Comisiones de noviembre",
+            "importe": 515,
+            "periodo": "mensual",
+            "estado": "pendiente"
+          },
+          {
+            "tipo": "gasto",
+            "concepto": "Dominio",
+            "importe": 12,
+            "periodo": "anual",
+            "estado": "pagado"
+          },
+          {
+            "tipo": "gasto",
+            "concepto": "Envíos de muestra",
+            "importe": 64,
+            "periodo": "único",
+            "estado": "pagado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "api",
+      "nombre": "API de precios",
+      "sigla": "A",
+      "color": "#0d7a8a",
+      "estado": "Pendiente",
+      "orden": 2,
+      "que": "API de pago por uso que devuelve el precio medio de un producto a partir de su código de barras, servida desde caché.",
+      "siguiente": "Documentar los tres endpoints y abrir la beta privada",
+      "enlaces": [
+        {
+          "t": "Documentación",
+          "u": "https://api.example.com/docs"
+        }
+      ],
+      "fases": [
+        {
+          "t": "Producto mínimo",
+          "tareas": [
+            {
+              "t": "Endpoint de búsqueda por código de barras",
+              "h": true
+            },
+            {
+              "t": "Caché con caducidad de 24 h",
+              "h": true
+            },
+            {
+              "t": "Claves de API y límite por minuto",
+              "h": false
+            }
+          ]
+        },
+        {
+          "t": "Cobro",
+          "tareas": [
+            {
+              "t": "Planes y precios",
+              "h": false
+            },
+            {
+              "t": "Panel de consumo para el cliente",
+              "h": false
+            },
+            {
+              "t": "Facturación mensual automática",
+              "h": false
+            }
+          ]
+        }
+      ],
+      "ok": "Cinco clientes de pago que repiten el segundo mes",
+      "tablas": [
+        {
+          "titulo": "Tarifas previstas",
+          "columnas": [
+            "Plan",
+            "Consultas/mes",
+            "Precio/mes"
+          ],
+          "filas": [
+            [
+              "Gratis",
+              "1.000",
+              "0 EUR"
+            ],
+            [
+              "Básico",
+              "50.000",
+              "19 EUR"
+            ],
+            [
+              "Pro",
+              "500.000",
+              "79 EUR"
+            ]
+          ],
+          "nota": "El margen está en servir desde caché: la mayoría de consultas no llegan a la fuente."
+        }
+      ],
+      "finanzas": {
+        "movs": [
+          {
+            "tipo": "gasto",
+            "concepto": "Servidor de pruebas",
+            "importe": 6,
+            "periodo": "mensual",
+            "estado": "pagado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recetas",
+      "nombre": "App de recetas",
+      "sigla": "R",
+      "color": "#7b4fb8",
+      "estado": "En espera",
+      "orden": 3,
+      "que": "App móvil que propone recetas con lo que hay en la nevera y genera la lista de la compra de la semana.",
+      "siguiente": "Validar el prototipo con diez personas antes de seguir programando",
+      "enlaces": [],
+      "fases": [
+        {
+          "t": "Prototipo",
+          "tareas": [
+            {
+              "t": "Pantallas en Figma",
+              "h": true
+            },
+            {
+              "t": "Base de 200 recetas de ejemplo",
+              "h": true
+            },
+            {
+              "t": "Búsqueda por ingredientes",
+              "h": false
+            }
+          ]
+        },
+        {
+          "t": "Validación",
+          "tareas": [
+            {
+              "t": "Entrevistas con diez usuarios",
+              "h": false
+            },
+            {
+              "t": "Decidir si sigue o se archiva",
+              "h": false
+            }
+          ]
+        }
+      ],
+      "ok": "Que la mitad de los probadores la use tres semanas seguidas",
+      "finanzas": {
+        "movs": []
+      }
+    }
+  ],
+  "otros": [
+    {
+      "g": "Automatización",
+      "n": "Bot de recordatorios",
+      "d": "Recordatorios por chat a partir de un calendario compartido",
+      "e": "En espera"
+    },
+    {
+      "g": "Automatización",
+      "n": "Copias de seguridad",
+      "d": "Copia diaria cifrada de los volúmenes de Docker a un almacenamiento externo",
+      "e": "Hecho"
+    },
+    {
+      "g": "Datos",
+      "n": "Comparador de tarifas de luz",
+      "d": "Leer la factura y decir qué tarifa habría salido más barata",
+      "e": "Sembrando"
+    },
+    {
+      "g": "Datos",
+      "n": "Mapa de rutas",
+      "d": "Rutas de montaña con desnivel y estado del sendero",
+      "e": "Pendiente"
+    },
+    {
+      "g": "Juegos",
+      "n": "Juego de cartas por turnos",
+      "d": "Partidas asíncronas entre amigos en el navegador",
+      "e": "Descartado"
+    }
+  ]
+}

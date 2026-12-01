@@ -1,0 +1,7 @@
+.env
+proyectos.json
+proyectos.json.tmp
+__pycache__/
+*.pyc
+*.log
+node_modules/

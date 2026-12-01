@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de proyectos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a7043'/><rect x='22' y='52' width='14' height='26' fill='white'/><rect x='43' y='36' width='14' height='42' fill='white'/><rect x='64' y='22' width='14' height='56' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+:root{
+  --p:#1a7043;--pd:#115030;--pm:#16a34a;--pl:#4ade80;--pt:#f0fdf4;--pt2:#dcfce7;
+  --s:#16a34a;--d:#dc2626;--w:#ca8a04;--inf:#0d7a8a;--vio:#7b4fb8;
+  --tx:#1e293b;--tm:#64748b;--tl:#94a3b8;--bd:#e2e8f0;--bg:#f4f8f5;--cb:#fff;
+  --r:8px;--sh:0 1px 4px rgba(26,112,67,.10);--sh2:0 4px 16px rgba(26,112,67,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);
+  line-height:1.5;font-size:14px;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:4px}
+.mono{font-family:Consolas,'SF Mono',monospace}
+
+/* header */
+.header{background:linear-gradient(135deg,var(--p) 0%,var(--pd) 100%);color:#fff;padding:.5rem 1rem;
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;gap:.6rem}
+.header-brand{font-family:'Outfit',sans-serif;font-size:1.12rem;font-weight:800}
+.header-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;
+  font-size:.64rem;font-weight:700;padding:.12rem .5rem;text-transform:uppercase;letter-spacing:.05em}
+.header-r{margin-left:auto;display:flex;align-items:center;gap:.7rem;font-size:.75rem;color:rgba(255,255,255,.88)}
+.hbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;
+  padding:.24rem .65rem;font-size:.73rem;font-weight:700;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.26)}
+
+/* tabs */
+.tabs-sticky{position:sticky;top:46px;z-index:150;background:#fff;border-bottom:1px solid var(--bd);
+  box-shadow:0 2px 6px rgba(26,112,67,.08);overflow-x:auto;scrollbar-width:none}
+.tabs-sticky::-webkit-scrollbar{display:none}
+.tabs-nav{display:flex;padding:.3rem .6rem;min-width:max-content;gap:.2rem;max-width:1500px;margin:0 auto}
+.tab-btn{background:none;border:none;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--tm);
+  padding:.42rem .78rem;border-radius:6px;white-space:nowrap;display:flex;align-items:center;gap:.35rem}
+.tab-btn:hover{background:var(--pt);color:var(--p)}
+.tab-btn.active{background:var(--p);color:#fff}
+.tab-btn .pb{background:rgba(0,0,0,.12);border-radius:999px;font-size:.62rem;padding:.05rem .4rem;font-weight:700}
+.tab-btn.active .pb{background:rgba(255,255,255,.25)}
+
+main{flex:1;padding:1rem .75rem 3rem;max-width:1500px;margin:0 auto;width:100%}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fi .15s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* componentes */
+.ks-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.15rem;
+  margin-bottom:.9rem;box-shadow:var(--sh)}
+.ks-card h2{color:var(--p);margin-bottom:.55rem;font-size:1.02rem}
+.ks-card h3{color:var(--p);margin-bottom:.5rem;font-size:.9rem}
+.section-title{color:var(--p);font-size:1.08rem;font-weight:700;margin-bottom:.7rem;font-family:'Outfit',sans-serif}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:.6rem;margin-bottom:.9rem}
+.metric-card{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem .9rem;box-shadow:var(--sh)}
+.metric-card .l{font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--tm);font-weight:700;margin-bottom:.2rem}
+.metric-card .v{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.metric-card .n{font-size:.7rem;color:var(--tl);margin-top:.15rem}
+.metric-card.ok .v{color:var(--s)} .metric-card.bad .v{color:var(--d)} .metric-card.warn .v{color:var(--w)}
+
+.pill{font-size:.63rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.16rem .55rem;
+  border-radius:999px;white-space:nowrap}
+.pill.on{background:var(--pt2);color:var(--pd)} .pill.off{background:#fee2e2;color:#991b1b}
+.pill.mid{background:#fef9c3;color:#854d0e} .pill.gris{background:#f1f5f9;color:var(--tm)}
+
+/* proyecto */
+.phead{background:linear-gradient(135deg,var(--c) 0%,var(--c2) 100%);color:#fff;border-radius:var(--r);
+  padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--sh2)}
+.phead h2{font-size:1.5rem;font-weight:800;margin:0 0 .25rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.phead .est{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  font-size:.62rem;font-weight:700;padding:.14rem .6rem;text-transform:uppercase;letter-spacing:.05em}
+.phead p{font-size:.88rem;color:rgba(255,255,255,.92);max-width:80ch}
+.phead .barra{margin-top:.75rem;height:7px;border-radius:4px;background:rgba(0,0,0,.22);overflow:hidden}
+.phead .barra i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .3s}
+.phead .bl{display:flex;justify-content:space-between;font-size:.7rem;margin-top:.3rem;color:rgba(255,255,255,.9);font-weight:600}
+.phead .ls{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.phead .ls a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:6px;
+  padding:.22rem .6rem;font-size:.73rem;font-weight:700;text-decoration:none;color:#fff}
+.phead .ls a:hover{background:rgba(255,255,255,.28)}
+
+.sig{background:var(--pt);border:1px solid var(--pt2);border-left:4px solid var(--p);border-radius:var(--r);
+  padding:.7rem .95rem;margin-bottom:.9rem}
+.sig b{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--p);margin-bottom:.1rem}
+
+/* fases */
+.fase{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:.6rem;box-shadow:var(--sh);overflow:hidden}
+.fase-h{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;background:#fafdfb;border-bottom:1px solid var(--bd);cursor:pointer}
+.fase-h h4{font-size:.84rem;font-weight:700;flex:1;color:var(--tx)}
+.fase-h .mb{width:70px;height:5px;border-radius:3px;background:#e8efe9;overflow:hidden}
+.fase-h .mb i{display:block;height:100%;background:var(--pm)}
+.fase-h .cn{font-size:.7rem;color:var(--tm);font-weight:700;min-width:32px;text-align:right}
+.fase-h .ch{color:var(--tl);font-size:.7rem}
+ul.tareas{list-style:none;padding:.4rem .6rem .6rem}
+ul.tareas li{display:flex;gap:.6rem;align-items:flex-start;padding:.38rem .5rem;border-radius:6px;cursor:pointer}
+ul.tareas li:hover{background:var(--pt)}
+ul.tareas .bx{flex:none;width:17px;height:17px;border:1.5px solid #cbd5e1;border-radius:4px;margin-top:2px;
+  display:grid;place-items:center;font-size:11px;color:transparent;background:#fff}
+ul.tareas li.h .bx{background:var(--pm);border-color:var(--pm);color:#fff}
+ul.tareas li.h span{color:var(--tl);text-decoration:line-through}
+ul.tareas span{flex:1;font-size:.84rem;line-height:1.45}
+
+/* tablas */
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;padding:.5rem .6rem;background:#fafdfb;border-bottom:2px solid var(--bd);
+  font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--tm);font-weight:700;white-space:nowrap}
+td{padding:.46rem .6rem;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:hover td{background:#fafdfb}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+.pos{color:var(--s)} .neg{color:var(--d)}
+.bbtn{background:none;border:1px solid var(--bd);border-radius:5px;padding:.12rem .4rem;cursor:pointer;
+  color:var(--tl);font-size:.72rem}
+.bbtn:hover{border-color:var(--d);color:var(--d)}
+
+.frm{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--bd)}
+.frm input,.frm select{border:1px solid var(--bd);border-radius:6px;padding:.36rem .55rem;background:#fff;font-size:.82rem}
+.frm input[type=text]{flex:1;min-width:150px}
+.frm input[type=number]{width:96px;text-align:right}
+.btn{background:var(--p);color:#fff;border:none;border-radius:6px;padding:.38rem .85rem;font-weight:700;
+  font-size:.8rem;cursor:pointer}
+.btn:hover{background:var(--pd)}
+.btn.sec{background:#fff;color:var(--tm);border:1px solid var(--bd)}
+.btn.sec:hover{background:#f1f5f9;color:var(--tx)}
+
+/* servicios */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:.6rem}
+.sc{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:.7rem .85rem;box-shadow:var(--sh);
+  border-left:3px solid var(--bl)}
+.sc h4{font-size:.86rem;font-weight:700;margin-bottom:.35rem;word-break:break-word}
+.sc h4 a{text-decoration:none}.sc h4 a:hover{color:var(--p)}
+.tags{display:flex;flex-wrap:wrap;gap:.25rem}
+.tag{font-family:Consolas,monospace;font-size:.68rem;padding:.08rem .4rem;border-radius:4px;background:#f1f5f9;color:var(--tm)}
+.tag.g{background:var(--pt2);color:var(--pd)}.tag.r{background:#fee2e2;color:#991b1b}.tag.y{background:#fef9c3;color:#854d0e}
+.tag a{text-decoration:none}
+.gr{display:flex;align-items:center;gap:.5rem;margin:1rem 0 .5rem}
+.gr h3{font-size:.92rem;color:var(--p)}
+.gr .ln{flex:1;height:1px;background:var(--bd)}
+.load{padding:3rem;text-align:center;color:var(--tm)}
+.sg{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:5px;color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:.8em;flex:none}
+.phead .sg{background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.35)}
+.ico{width:1em;height:1em;vertical-align:-.12em}
+.demo{background:#fef9c3;color:#854d0e;border-radius:999px;padding:.05rem .5rem;font-weight:700}
+.foot{text-align:center;color:var(--tl);font-size:.73rem;padding:1rem 0 2rem}
+</style></head><body>
+
+<div class="header">
+  <span class="header-brand">Panel de proyectos</span>
+  <span class="header-badge" id="hb">cargando</span>
+  <span class="header-r">
+    <span id="ts" class="mono" style="font-size:.7rem"></span>
+    <button class="hbtn" id="ref">Actualizar</button>
+  </span>
+</div>
+
+<div class="tabs-sticky"><nav class="tabs-nav" id="tabs"></nav></div>
+<main id="main"><p class="load">Cargando proyectos y servicios…</p></main>
+<p class="foot">Panel de proyectos <span id="modo"></span> · se refresca solo cada minuto</p>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
+const num=n=>new Intl.NumberFormat('es-ES').format(n||0);
+const EST={"En marcha":"on","Bloqueado":"off","Pendiente":"mid","En espera":"gris","Sembrando":"mid","Descartado":"off","Hecho":"gris"};
+let D=null, TAB="resumen";
+const ICO={
+  ok:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+  x:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+  ext:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h7v7M13 3L5 11"/></svg>'};
+const sigla=p=>`<span class="sg" style="background:${esc(p.color)}">${esc(p.sigla||(p.nombre||"?").trim()[0].toUpperCase())}</span>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ---------- guardar ---------- */
+let tmr=null;
+function guardar(){
+  clearTimeout(tmr);
+  $("#hb").textContent="guardando…";
+  tmr=setTimeout(async()=>{
+    try{
+      await fetch("/api/proyectos",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(D.datos)});
+      $("#hb").textContent="guardado";
+    }catch(e){ $("#hb").textContent="error al guardar"; }
+  },400);
+}
+const prog=p=>{const t=(p.fases||[]).flatMap(f=>f.tareas||[]);return{h:t.filter(x=>x.h).length,t:t.length};};
+const fin=p=>{
+  const m=(p.finanzas&&p.finanzas.movs)||[];
+  const ing=m.filter(x=>x.tipo==="ingreso"), gas=m.filter(x=>x.tipo==="gasto");
+  const sum=a=>a.reduce((s,x)=>s+(+x.importe||0),0);
+  const fact=sum(ing), cobr=sum(ing.filter(x=>x.estado==="cobrado"));
+  return {fact,cobr,pend:fact-cobr,gastos:sum(gas),ben:cobr-sum(gas),movs:m};
+};
+
+/* ---------- pestañas ---------- */
+function pintarTabs(){
+  const ps=[...D.datos.principales].sort((a,b)=>a.orden-b.orden);
+  let h=`<button class="tab-btn ${TAB==="resumen"?"active":""}" data-t="resumen">Resumen</button>`;
+  h+=ps.map(p=>{const g=prog(p);
+    return `<button class="tab-btn ${TAB===p.id?"active":""}" data-t="${p.id}">${sigla(p)} ${esc(p.nombre)}
+      <span class="pb">${pct(g.h,g.t)}%</span></button>`;}).join("");
+  h+=`<button class="tab-btn ${TAB==="otros"?"active":""}" data-t="otros">Otras ideas <span class="pb">${(D.datos.otros||[]).length}</span></button>`;
+  h+=`<button class="tab-btn ${TAB==="servidor"?"active":""}" data-t="servidor">Servidor</button>`;
+  $("#tabs").innerHTML=h;
+  $("#tabs").querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;pintar();window.scrollTo(0,0);});
+}
+
+/* ---------- bloques ---------- */
+function fasesHTML(p){
+  return p.fases.map((f,fi)=>{
+    const h=f.tareas.filter(t=>t.h).length;
+    return `<div class="fase"><div class="fase-h" data-f="${fi}">
+      <h4>${esc(f.t)}</h4>
+      <span class="mb"><i style="width:${pct(h,f.tareas.length)}%"></i></span>
+      <span class="cn">${h}/${f.tareas.length}</span></div>
+      <ul class="tareas">${f.tareas.map((t,ti)=>
+        `<li class="${t.h?"h":""}" data-f="${fi}" data-i="${ti}" role="button" tabindex="0">
+          <span class="bx">${ICO.ok}</span><span>${esc(t.t)}</span></li>`).join("")}</ul></div>`;
+  }).join("");
+}
+
+function finanzasHTML(p){
+  const f=fin(p);
+  return `<div class="ks-card"><h3>Facturación</h3>
+    <div class="metrics-grid" style="margin-bottom:.6rem">
+      <div class="metric-card"><div class="l">Facturado</div><div class="v">${eur(f.fact)}</div></div>
+      <div class="metric-card ok"><div class="l">Cobrado</div><div class="v">${eur(f.cobr)}</div></div>
+      <div class="metric-card warn"><div class="l">Pendiente de cobro</div><div class="v">${eur(f.pend)}</div></div>
+      <div class="metric-card bad"><div class="l">Gastos</div><div class="v">${eur(f.gastos)}</div></div>
+      <div class="metric-card ${f.ben>=0?"ok":"bad"}"><div class="l">Resultado</div><div class="v">${eur(f.ben)}</div></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Concepto</th><th>Tipo</th><th>Periodo</th><th>Estado</th><th style="text-align:right">Importe</th><th></th></tr></thead>
+    <tbody>${f.movs.length?f.movs.map((m,i)=>
+      `<tr><td>${esc(m.concepto)}</td>
+        <td><span class="pill ${m.tipo==="ingreso"?"on":"gris"}">${m.tipo}</span></td>
+        <td>${esc(m.periodo||"único")}</td>
+        <td><span class="pill ${m.estado==="cobrado"||m.estado==="pagado"?"on":"mid"}">${esc(m.estado)}</span></td>
+        <td class="num ${m.tipo==="ingreso"?"pos":"neg"}">${m.tipo==="ingreso"?"+":"−"}${eur(m.importe)}</td>
+        <td style="text-align:right"><button class="bbtn" data-del="${i}" title="Quitar" aria-label="Quitar">${ICO.x}</button></td></tr>`).join("")
+      :`<tr><td colspan="6" style="text-align:center;color:var(--tl);padding:1.2rem">Sin movimientos todavía</td></tr>`}
+    </tbody></table></div>
+    <div class="frm">
+      <input type="text" id="f-con" placeholder="Concepto (ej. Cuota mensual de un cliente)">
+      <select id="f-tipo"><option value="ingreso">Ingreso</option><option value="gasto">Gasto</option></select>
+      <select id="f-per"><option value="único">Único</option><option value="mensual">Mensual</option><option value="anual">Anual</option></select>
+      <select id="f-est"><option value="pendiente">Pendiente</option><option value="cobrado">Cobrado / pagado</option></select>
+      <input type="number" id="f-imp" placeholder="0" step="0.01">
+      <button class="btn" id="f-add">Añadir</button>
+    </div></div>`;
+}
+
+function metricasHTML(p){
+  const m=D.metricas;
+  if(!m||m.proyecto!==p.id) return "";
+  if(m.error) return `<div class="ks-card"><h3>Métricas</h3><p style="color:var(--d)">${esc(m.error)}</p></div>`;
+  return `<div class="ks-card"><h3>${esc(m.titulo||"Métricas")}</h3>
+    <div class="metrics-grid" style="margin-bottom:0">${(m.tarjetas||[]).map(t=>
+      `<div class="metric-card ${esc(t.nivel||"")}"><div class="l">${esc(t.l)}</div><div class="v">${esc(t.v)}</div>
+       ${t.n?`<div class="n">${esc(t.n)}</div>`:""}</div>`).join("")}</div></div>`;
+}
+
+function tablasHTML(p){
+  return (p.tablas||[]).map(tb=>`<div class="ks-card"><h3>${esc(tb.titulo)}</h3>
+    <div class="tw"><table><thead><tr>${tb.columnas.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    ${tb.filas.map(f=>`<tr>${f.map((c,i)=>`<td${i===0?' style="font-weight:700"':''}>${esc(c)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    ${tb.nota?`<p style="font-size:.78rem;color:var(--tm);margin-top:.6rem">${esc(tb.nota)}</p>`:""}</div>`).join("");
+}
+
+function extraHTML(p){ return metricasHTML(p)+tablasHTML(p); }
+
+function proyectoHTML(p){
+  const g=prog(p), pc=pct(g.h,g.t);
+  const c2=p.color+"dd";
+  return `<div class="phead" style="--c:${p.color};--c2:${c2}">
+      <h2>${sigla(p)} ${esc(p.nombre)} <span class="est">${esc(p.estado)}</span></h2>
+      <p>${esc(p.que)}</p>
+      <div class="barra"><i style="width:${pc}%"></i></div>
+      <div class="bl"><span>${g.h} de ${g.t} tareas</span><span>${pc} %</span></div>
+      ${p.enlaces&&p.enlaces.length?`<div class="ls">${p.enlaces.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ${ICO.ext}</a>`).join("")}</div>`:""}
+    </div>
+    <div class="sig"><b>Lo siguiente que toca</b>${esc(p.siguiente)}</div>
+    ${extraHTML(p)}
+    <div class="section-title">Planning</div>
+    ${fasesHTML(p)}
+    ${p.ok?`<div class="sig" style="background:#fff;border-color:var(--bd);border-left-color:var(--pm);margin-top:.9rem">
+      <b>Sabes que ha salido bien si…</b>${esc(p.ok)}</div>`:""}
+    ${finanzasHTML(p)}`;
+}
+
+function resumenHTML(){
+  const ps=[...D.datos.principales].sort((a,b)=>a.orden-b.orden);
+  const tot=ps.reduce((a,p)=>{const g=prog(p),f=fin(p);
+    return{h:a.h+g.h,t:a.t+g.t,fact:a.fact+f.fact,cobr:a.cobr+f.cobr,gas:a.gas+f.gastos};},
+    {h:0,t:0,fact:0,cobr:0,gas:0});
+  const webok=D.dominios.filter(x=>x.http.code>0&&x.http.code<400).length;
+  const cok=D.contenedores.filter(c=>c.estado==="running").length;
+  return `<div class="metrics-grid">
+    <div class="metric-card"><div class="l">Avance global</div><div class="v">${pct(tot.h,tot.t)}%</div><div class="n">${tot.h} de ${tot.t} tareas</div></div>
+    <div class="metric-card ok"><div class="l">Cobrado</div><div class="v">${eur(tot.cobr)}</div><div class="n">${eur(tot.fact)} facturado</div></div>
+    <div class="metric-card bad"><div class="l">Gastos</div><div class="v">${eur(tot.gas)}</div></div>
+    <div class="metric-card ${tot.cobr-tot.gas>=0?"ok":"bad"}"><div class="l">Resultado</div><div class="v">${eur(tot.cobr-tot.gas)}</div></div>
+    <div class="metric-card"><div class="l">Webs en pie</div><div class="v">${webok}<span style="font-size:1rem;color:var(--tl)">/${D.dominios.length}</span></div></div>
+    <div class="metric-card"><div class="l">Servicios</div><div class="v">${cok}<span style="font-size:1rem;color:var(--tl)">/${D.contenedores.length}</span></div></div>
+  </div>
+  <div class="section-title">Proyectos principales</div>
+  <div class="sgrid">${ps.map(p=>{const g=prog(p),pc=pct(g.h,g.t),f=fin(p);
+    return `<div class="sc" style="--bl:${p.color}">
+      <h4 style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">${sigla(p)} ${esc(p.nombre)} <span class="pill ${EST[p.estado]||"gris"}">${esc(p.estado)}</span></h4>
+      <div style="height:5px;border-radius:3px;background:#eef3ef;overflow:hidden;margin:.4rem 0 .3rem">
+        <i style="display:block;height:100%;width:${pc}%;background:${p.color}"></i></div>
+      <div style="font-size:.72rem;color:var(--tm);display:flex;justify-content:space-between">
+        <span>${g.h}/${g.t} tareas</span><span>${pc} %</span></div>
+      <p style="font-size:.78rem;color:var(--tm);margin-top:.45rem">${esc(p.siguiente)}</p>
+      <div class="tags" style="margin-top:.45rem"><span class="tag ${f.cobr?"g":""}">cobrado ${eur(f.cobr)}</span>
+        <span class="tag ${f.gastos?"r":""}">gasto ${eur(f.gastos)}</span></div>
+      <button class="btn sec" style="margin-top:.5rem;width:100%" data-ir="${p.id}">Abrir</button></div>`;}).join("")}
+  </div>
+  ${avisosHTML()}`;
+}
+
+function avisosHTML(){
+  const av=[];
+  if(D.metricas&&D.metricas.avisos) D.metricas.avisos.forEach(a=>av.push(`<b>${esc(a)}</b>`));
+  D.dominios.filter(x=>x.activo&&!(x.http.code>0&&x.http.code<400))
+    .forEach(x=>av.push(`<b>${esc(x.dominio)}</b> no responde (apunta a ${esc(x.destino)}).`));
+  D.contenedores.filter(c=>c.estado==="running"&&c.puertos.length&&!(c.vivo||[]).length)
+    .forEach(c=>av.push(`<b>${esc(c.nombre)}</b> está en marcha pero no escucha en sus puertos.`));
+  return `<div class="section-title" style="margin-top:1.2rem">Avisos</div>
+  <div class="ks-card" style="border-left:4px solid ${av.length?"var(--d)":"var(--s)"}">
+    ${av.length?av.map(a=>`<p style="margin-bottom:.4rem">${a}</p>`).join(""):"<p>Sin avisos: todo lo vigilado responde.</p>"}
+  </div>`;
+}
+
+function otrosHTML(){
+  const otros=D.datos.otros||[], gs=[...new Set(otros.map(o=>o.g))];
+  return `<div class="section-title">Otras ideas</div>
+    <p style="color:var(--tm);font-size:.85rem;margin-bottom:.9rem">Ideas sin abrir todavía. No están descartadas salvo las marcadas: esperan a que lo principal funcione.</p>
+    ${gs.map(g=>`<div class="gr"><h3>${esc(g)}</h3><span class="ln"></span>
+      <span class="pill gris">${otros.filter(o=>o.g===g).length}</span></div>
+      <div class="tw"><table><tbody>${otros.filter(o=>o.g===g).map(o=>
+        `<tr><td style="width:34%"><b>${esc(o.n)}</b></td><td style="color:var(--tm)">${esc(o.d)}</td>
+         <td style="width:110px"><span class="pill ${EST[o.e]||"gris"}">${esc(o.e)}</span></td></tr>`).join("")}
+      </tbody></table></div>`).join("")}`;
+}
+
+function servidorHTML(){
+  const s=D.sistema;
+  return `<div class="metrics-grid">
+    <div class="metric-card"><div class="l">Carga</div><div class="v">${esc(s.carga)}</div><div class="n">${s.cpus} CPU</div></div>
+    <div class="metric-card ${s.mem_pct>85?"bad":""}"><div class="l">Memoria</div><div class="v">${s.mem_pct}%</div><div class="n">${esc(s.mem)}</div></div>
+    ${s.discos.map(d=>`<div class="metric-card"><div class="l">${esc(d.punto)}</div><div class="v">${esc(d.uso)}</div><div class="n">${esc(d.libre)} libre</div></div>`).join("")}
+    <div class="metric-card"><div class="l">Encendido</div><div class="v" style="font-size:.95rem;padding-top:.3rem">${esc(s.uptime)}</div></div>
+  </div>
+  <div class="section-title">Webs públicas</div>
+  ${D.dominios.length?"":`<p style="color:var(--tm);font-size:.85rem">Sin webs: configura <span class="mono">PANEL_NPM_DB</span> con la base de datos de Nginx Proxy Manager.</p>`}
+  <div class="sgrid">${D.dominios.map(x=>{const c=x.http.code,ok=c>0&&c<400;
+    return `<div class="sc" style="--bl:${ok?"var(--s)":"var(--d)"}">
+      <h4><a href="https://${esc(x.dominio)}" target="_blank" rel="noopener">${esc(x.dominio)} ${ICO.ext}</a></h4>
+      <div class="tags"><span class="tag ${ok?"g":"r"}">${c?"HTTP "+c:"sin respuesta"}</span>
+        ${x.http.ms?`<span class="tag">${x.http.ms} ms</span>`:""}
+        <span class="tag">${esc(x.destino)}</span>
+        ${x.activo?"":'<span class="tag y">desactivado</span>'}</div></div>`;}).join("")}
+  </div>
+  <div class="section-title" style="margin-top:1.2rem">Servicios</div>
+  ${D.contenedores.length?"":`<p style="color:var(--tm);font-size:.85rem">No se ha encontrado Docker o no hay contenedores.</p>`}
+  <div class="sgrid">${D.contenedores.map(c=>{const run=c.estado==="running";
+    const col=!run?"var(--d)":(c.puertos.length&&!(c.vivo||[]).length?"var(--w)":"var(--s)");
+    return `<div class="sc" style="--bl:${col}">
+      <h4>${esc(c.nombre)}</h4>
+      <div class="tags"><span class="tag ${run?"g":"r"}">${esc(c.detalle)}</span>
+      ${c.puertos.map(p=>`<a class="tag ${(c.vivo||[]).includes(p)?"g":"y"}" href="http://${esc(D.enlace_host)}:${p}" target="_blank" rel="noopener">:${p}</a>`).join("")}
+      </div></div>`;}).join("")}
+  </div>`;
+}
+
+/* ---------- pintar ---------- */
+function pintar(){
+  pintarTabs();
+  const p=D.datos.principales.find(x=>x.id===TAB);
+  let h;
+  if(TAB==="resumen") h=resumenHTML();
+  else if(TAB==="otros") h=otrosHTML();
+  else if(TAB==="servidor") h=servidorHTML();
+  else h=proyectoHTML(p);
+  $("#main").innerHTML=`<div class="tab-content active">${h}</div>`;
+
+  $("#main").querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{TAB=b.dataset.ir;pintar();window.scrollTo(0,0);});
+  if(!p) return;
+
+  $("#main").querySelectorAll("ul.tareas li").forEach(li=>{
+    const go=()=>{const t=p.fases[+li.dataset.f].tareas[+li.dataset.i];t.h=!t.h;guardar();pintar();};
+    li.onclick=go;
+    li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+  });
+  const add=$("#f-add");
+  if(add) add.onclick=()=>{
+    const con=$("#f-con").value.trim(), imp=parseFloat($("#f-imp").value);
+    if(!con||isNaN(imp)){$("#f-con").focus();return;}
+    p.finanzas=p.finanzas||{movs:[]};
+    p.finanzas.movs.push({tipo:$("#f-tipo").value,concepto:con,importe:imp,
+      periodo:$("#f-per").value,estado:$("#f-est").value==="cobrado"?(($("#f-tipo").value==="gasto")?"pagado":"cobrado"):"pendiente"});
+    guardar();pintar();
+  };
+  $("#main").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    p.finanzas.movs.splice(+b.dataset.del,1);guardar();pintar();});
+}
+
+async function cargar(force){
+  try{
+    const r=await fetch("/api/estado"+(force?"?force=1":""),{cache:"no-store"});
+    D=await r.json();
+    $("#ts").textContent=D.ts;
+    $("#hb").textContent=D.datos.principales.length+" proyectos";
+    $("#modo").innerHTML=D.demo?'<span class="demo">modo demo</span>':"";
+    pintar();
+  }catch(e){ $("#main").innerHTML='<p class="load">No se pudo cargar. ¿Está el servicio en marcha?</p>'; }
+}
+$("#ref").onclick=()=>{$("#hb").textContent="comprobando…";cargar(true);};
+cargar();
+setInterval(()=>{if(TAB==="servidor"||TAB==="resumen")cargar(false);},60000);
+</script></body></html>
